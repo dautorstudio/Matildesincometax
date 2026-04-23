@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Services — Matilde's Income Tax LLC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:    #0d1f6e;
+      --navy-dk: #091550;
+      --green:   #7ec83a;
+      --mint:    #4dd9b8;
+      --white:   #ffffff;
+      --off:     #f4f6fb;
+      --gray:    #8892a4;
+      --text:    #1a2340;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--white);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+      box-shadow: 0 1px 0 rgba(0,0,0,.08);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.6rem;
+      color: var(--navy); text-decoration: none;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .nav-logo span.m-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px;
+      background: var(--navy);
+      border-radius: 10px;
+      color: var(--white);
+      font-size: 1.3rem;
+    }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      font-size: .9rem; font-weight: 500;
+      color: var(--text); text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--navy); font-weight: 700; }
+    .nav-cta {
+      background: var(--navy); color: var(--white);
+      font-family: 'Syne', sans-serif; font-weight: 600;
+      font-size: .85rem; border: none;
+      padding: .6rem 1.4rem; border-radius: 8px;
+      cursor: pointer; text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+    .nav-cta:hover { background: var(--navy-dk); transform: translateY(-1px); }
+    .nav-burger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .nav-burger span { display: block; width: 24px; height: 2px; background: var(--navy); border-radius: 2px; transition: .3s; }
+    .nav-mobile { display: none; }
+
+    /* ── HERO ────────────────────────────────────── */
+    .hero {
+      background: var(--navy);
+      min-height: 480px;
+      display: flex; align-items: center;
+      padding: 80px 5%;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg-m {
+      position: absolute; right: -40px; top: 50%; transform: translateY(-50%);
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(200px, 28vw, 420px);
+      color: rgba(255,255,255,.04);
+      user-select: none; pointer-events: none;
+      line-height: 1;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(126,200,58,.18);
+      color: var(--green);
+      font-size: .8rem; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: .35rem 1rem; border-radius: 100px;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(126,200,58,.35);
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      color: var(--white); line-height: 1.1;
+      max-width: 620px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--green);
+      text-decoration: underline;
+      text-decoration-color: var(--green);
+      text-underline-offset: 6px;
+    }
+    .hero p {
+      color: rgba(255,255,255,.7); font-size: 1.05rem; line-height: 1.7;
+      max-width: 500px; margin: 1.4rem 0 2.2rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--white); color: var(--navy);
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: .9rem;
+      padding: .85rem 2rem; border-radius: 10px;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: .9rem;
+      padding: .85rem 2rem; border-radius: 10px;
+      text-decoration: none; border: 2px solid rgba(255,255,255,.35); cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,.08); }
+
+    .hero-stats {
+      display: flex; gap: 3rem; flex-wrap: wrap; margin-top: 3rem;
+    }
+    .hero-stat strong {
+      display: block;
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2rem;
+      color: var(--green);
+    }
+    .hero-stat span { font-size: .85rem; color: rgba(255,255,255,.55); }
+
+    /* ── SECTION LABELS ──────────────────────────── */
+    .section-label {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--navy); margin-bottom: 1rem;
+    }
+    .section-label::before {
+      content: '';
+      display: block; width: 20px; height: 2px; background: var(--green);
+    }
+
+    /* ── FREE CONSULT BANNER ─────────────────────── */
+    .banner {
+      background: var(--green);
+      padding: 1rem 5%;
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+      flex-wrap: wrap; text-align: center;
+    }
+    .banner p {
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
+      color: var(--navy-dk);
+    }
+    .banner a {
+      background: var(--navy); color: var(--white);
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: .85rem;
+      padding: .5rem 1.4rem; border-radius: 8px; text-decoration: none;
+      white-space: nowrap; transition: background .2s;
+    }
+    .banner a:hover { background: var(--navy-dk); }
+
+    /* ── SERVICES SECTION ────────────────────────── */
+    .services-section {
+      padding: 90px 5%;
+      background: var(--off);
+    }
+    .services-header { text-align: center; margin-bottom: 3.5rem; }
+    .services-header h2 {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      color: var(--navy); line-height: 1.15;
+    }
+    .services-header p {
+      color: var(--gray); font-size: 1.05rem; max-width: 520px;
+      margin: .8rem auto 0;
+    }
+
+    /* Filter tabs */
+    .filter-tabs {
+      display: flex; gap: .6rem; flex-wrap: wrap; justify-content: center;
+      margin-bottom: 3rem;
+    }
+    .filter-tab {
+      font-family: 'Syne', sans-serif; font-weight: 600; font-size: .85rem;
+      padding: .55rem 1.3rem; border-radius: 100px;
+      border: 2px solid transparent; cursor: pointer;
+      background: var(--white); color: var(--gray);
+      transition: all .2s;
+    }
+    .filter-tab.active, .filter-tab:hover {
+      background: var(--navy); color: var(--white); border-color: var(--navy);
+    }
+
+    /* Cards grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1.5px solid transparent;
+      transition: border-color .25s, box-shadow .25s, transform .25s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--navy), var(--mint));
+      opacity: 0; transition: opacity .25s;
+    }
+    .service-card:hover {
+      border-color: rgba(13,31,110,.12);
+      box-shadow: 0 12px 40px rgba(13,31,110,.1);
+      transform: translateY(-4px);
+    }
+    .service-card:hover::before { opacity: 1; }
+
+    .card-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1.2rem;
+    }
+    .card-category {
+      font-size: .72rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--gray);
+      margin-bottom: .5rem;
+    }
+    .card-title {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 1.15rem; color: var(--navy); margin-bottom: .8rem;
+    }
+    .card-items {
+      list-style: none; display: flex; flex-direction: column; gap: .4rem;
+      margin-bottom: 1.5rem;
+    }
+    .card-items li {
+      font-size: .88rem; color: var(--text); line-height: 1.5;
+      padding-left: 1.1rem; position: relative;
+    }
+    .card-items li::before {
+      content: '›';
+      position: absolute; left: 0; color: var(--green); font-weight: 700;
+    }
+    .card-items li.sub {
+      padding-left: 2rem; color: var(--gray); font-size: .83rem;
+    }
+    .card-items li.sub::before { left: .9rem; color: var(--mint); }
+    .card-price {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: var(--off); border-radius: 8px; padding: .4rem .9rem;
+      font-size: .82rem; color: var(--gray);
+    }
+    .card-price strong { color: var(--navy); font-family: 'Syne', sans-serif; font-weight: 700; }
+
+    /* ── HOW IT WORKS ────────────────────────────── */
+    .how-section { padding: 90px 5%; }
+    .how-section h2 {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      color: var(--navy); margin-bottom: 3rem; text-align: center;
+    }
+    .steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem; max-width: 900px; margin: 0 auto;
+    }
+    .step { text-align: center; }
+    .step-num {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--navy); color: var(--white);
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1rem;
+    }
+    .step h3 {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 1rem; color: var(--navy); margin-bottom: .5rem;
+    }
+    .step p { font-size: .88rem; color: var(--gray); line-height: 1.6; }
+
+    /* ── CONTACT SECTION ─────────────────────────── */
+    .contact-section {
+      padding: 90px 5%;
+      background: var(--navy);
+      position: relative; overflow: hidden;
+    }
+    .contact-section::before {
+      content: '';
+      position: absolute; top: -120px; right: -120px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(77,217,184,.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: start; max-width: 1100px; margin: 0 auto;
+    }
+    .contact-left .section-label { color: var(--mint); }
+    .contact-left .section-label::before { background: var(--mint); }
+    .contact-left h2 {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      color: var(--white); line-height: 1.2; margin-bottom: 1rem;
+    }
+    .contact-left p { color: rgba(255,255,255,.65); line-height: 1.7; margin-bottom: 2rem; }
+    .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-info-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .contact-info-item .ci-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .contact-info-item strong {
+      display: block; font-size: .8rem; color: rgba(255,255,255,.45);
+      text-transform: uppercase; letter-spacing: .06em; margin-bottom: .15rem;
+    }
+    .contact-info-item span { font-size: .95rem; color: var(--white); }
+
+    /* Form */
+    .contact-form {
+      background: var(--white); border-radius: 24px;
+      padding: 2.5rem; display: flex; flex-direction: column; gap: 1.2rem;
+    }
+    .contact-form h3 {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: 1.3rem; color: var(--navy); margin-bottom: .25rem;
+    }
+    .contact-form .form-sub {
+      font-size: .88rem; color: var(--gray); margin-bottom: .5rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: .5rem; }
+    .form-group label { font-size: .82rem; font-weight: 600; color: var(--text); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: 'DM Sans', sans-serif; font-size: .9rem;
+      padding: .75rem 1rem; border-radius: 10px;
+      border: 1.5px solid #e0e6f0; color: var(--text);
+      outline: none; transition: border-color .2s, box-shadow .2s;
+      background: var(--white);
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(13,31,110,.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-note {
+      font-size: .8rem; color: var(--gray); text-align: center;
+      display: flex; align-items: center; justify-content: center; gap: .4rem;
+    }
+    .form-submit {
+      background: var(--navy); color: var(--white);
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
+      padding: 1rem; border: none; border-radius: 12px; cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .form-submit:hover { background: var(--navy-dk); transform: translateY(-1px); }
+    .form-success {
+      display: none; text-align: center; padding: 2rem 0;
+    }
+    .form-success .check {
+      width: 64px; height: 64px; background: var(--green); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; margin: 0 auto 1rem;
+    }
+    .form-success h4 {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      color: var(--navy); font-size: 1.2rem; margin-bottom: .5rem;
+    }
+    .form-success p { color: var(--gray); font-size: .9rem; }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    footer {
+      background: var(--navy-dk); color: rgba(255,255,255,.5);
+      padding: 2rem 5%; text-align: center; font-size: .85rem;
+    }
+    footer a { color: rgba(255,255,255,.7); text-decoration: none; }
+    footer a:hover { color: var(--white); }
+
+    /* ── SCROLL REVEAL ───────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ──────────────────────────────── */
+    @media (max-width: 900px) {
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta-wrap { display: none; }
+      .nav-burger { display: flex; }
+      .nav-mobile {
+        display: none; position: absolute; top: 72px; left: 0; right: 0;
+        background: var(--white); flex-direction: column;
+        padding: 1.5rem 5%; gap: 1.2rem;
+        box-shadow: 0 8px 24px rgba(0,0,0,.1);
+        z-index: 99;
+      }
+      .nav-mobile.open { display: flex; }
+      .nav-mobile a {
+        font-size: 1rem; font-weight: 500; color: var(--text);
+        text-decoration: none; padding: .4rem 0;
+        border-bottom: 1px solid var(--off);
+      }
+      .nav-mobile .nav-cta { text-align: center; margin-top: .5rem; }
+      .hero { padding: 60px 5%; min-height: auto; }
+      .hero-stats { gap: 2rem; }
+      .services-section { padding: 60px 5%; }
+      .how-section { padding: 60px 5%; }
+      .contact-section { padding: 60px 5%; }
+      .contact-form { padding: 1.8rem; }
+    }
+    @media (max-width: 480px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions a, .hero-actions button { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="m-icon">m</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">New Page</a></li>
+    <li><a href="#" class="active">Services</a></li>
+    <li><a href="#">News</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#">About Matilde's Income Tax</a></li>
+  </ul>
+  <div class="nav-cta-wrap">
+    <a href="#contact" class="nav-cta">Get Free Quote</a>
+  </div>
+  <button class="nav-burger" id="burger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <a href="#">New Page</a>
+  <a href="#" class="active">Services</a>
+  <a href="#">News</a>
+  <a href="#contact">Contact</a>
+  <a href="#">About Matilde's Income Tax</a>
+  <a href="#contact" class="nav-cta">Get Free Quote</a>
+</div>
+
+<!-- FREE CONSULT BANNER -->
+<div class="banner">
+  <p>🎉 Consultation is ALWAYS FREE — Call us or book your appointment today!</p>
+  <a href="#contact">Book Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-m">m</div>
+  <div class="hero-content reveal">
+    <span class="hero-badge">Our Services</span>
+    <h1>Expert help for<br/>every <em>financial</em><br/>need.</h1>
+    <p>From income taxes to immigration and mortgage loans — we handle the complexity so you don't have to. Honest, clear service from people who genuinely care.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">Explore Services</a>
+      <a href="#contact" class="btn-outline">Get Free Quote</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>5+</strong><span>Service categories</span></div>
+      <div class="hero-stat"><strong>100%</strong><span>Free consultation</span></div>
+      <div class="hero-stat"><strong>24h</strong><span>Response time</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="services-header reveal">
+    <span class="section-label">What We Offer</span>
+    <h2>Comprehensive Services<br/>Under One Roof</h2>
+    <p>Select a category to filter, or browse all services below. Starting prices listed — final quote always free.</p>
+  </div>
+
+  <div class="filter-tabs reveal">
+    <button class="filter-tab active" data-filter="all">All Services</button>
+    <button class="filter-tab" data-filter="tax">Income Taxes</button>
+    <button class="filter-tab" data-filter="immigration">Immigration</button>
+    <button class="filter-tab" data-filter="notary">Notary</button>
+    <button class="filter-tab" data-filter="mortgage">Mortgage</button>
+    <button class="filter-tab" data-filter="other">Others</button>
+  </div>
+
+  <div class="services-grid" id="servicesGrid">
+
+    <!-- CARD 1: INCOME TAXES - Individual -->
+    <div class="service-card reveal" data-category="tax">
+      <div class="card-icon" style="background:#e8efff;">📋</div>
+      <div class="card-category">I. Income Taxes</div>
+      <div class="card-title">Individual Returns</div>
+      <ul class="card-items">
+        <li>Short Form (1040-EZ / Simple)</li>
+        <li>Long Form (1040 / Itemized)</li>
+        <li>Property Tax Credit for Retired Seniors</li>
+        <li>ITIN — New &amp; Renewals</li>
+        <li>IRS Quarterly Payments</li>
+        <li>Amendments</li>
+        <li>Installment Agreement</li>
+        <li>ALL Income Tax States</li>
+      </ul>
+      <div class="card-price"><strong>Starting at $75</strong> &nbsp;· individual</div>
+    </div>
+
+    <!-- CARD 2: INCOME TAXES - Business -->
+    <div class="service-card reveal" data-category="tax">
+      <div class="card-icon" style="background:#eaffd6;">🏢</div>
+      <div class="card-category">I. Income Taxes</div>
+      <div class="card-title">Business Returns</div>
+      <ul class="card-items">
+        <li>Sole Proprietorship</li>
+        <li>LLC (Sole-Member)</li>
+        <li>Schedules B, C, D &amp; E</li>
+        <li>1099-MISC &amp; 1099-NEC</li>
+        <li>Estates</li>
+      </ul>
+      <div class="card-price"><strong>Starting at $150</strong> &nbsp;· business</div>
+    </div>
+
+    <!-- CARD 3: E-FILING -->
+    <div class="service-card reveal" data-category="tax">
+      <div class="card-icon" style="background:#d6f5ef;">⚡</div>
+      <div class="card-category">I. Income Taxes</div>
+      <div class="card-title">E-Filing &amp; Refunds</div>
+      <ul class="card-items">
+        <li>E-Filing</li>
+        <li>Rapid Refund &amp; Refund Advance Loan</li>
+        <li class="sub">Direct Deposit</li>
+        <li class="sub">Check</li>
+        <li class="sub">Prepaid Card</li>
+      </ul>
+      <div class="card-price"><strong>Starting at $30</strong> &nbsp;· e-file fee</div>
+    </div>
+
+    <!-- CARD 4: IMMIGRATION -->
+    <div class="service-card reveal" data-category="immigration">
+      <div class="card-icon" style="background:#fff3e0;">🛂</div>
+      <div class="card-category">II. Immigration</div>
+      <div class="card-title">Petitions &amp; Status</div>
+      <ul class="card-items">
+        <li>Family Petitions</li>
+        <li>Fiancé Petition</li>
+        <li>Adjustment of Status</li>
+        <li>Affidavit of Support</li>
+        <li>Pardons</li>
+        <li>Parole in Place</li>
+        <li>Work &amp; Travel Permits</li>
+        <li>Tourist Visa</li>
+        <li>Consular Process (Visa Center)</li>
+      </ul>
+      <div class="card-price"><strong>Starting at $100</strong> &nbsp;· per service</div>
+    </div>
+
+    <!-- CARD 5: IMMIGRATION - Citizenship -->
+    <div class="service-card reveal" data-category="immigration">
+      <div class="card-icon" style="background:#e8f4fd;">🏛️</div>
+      <div class="card-category">II. Immigration</div>
+      <div class="card-title">Citizenship &amp; Residency</div>
+      <ul class="card-items">
+        <li>Citizenship</li>
+        <li class="sub">Naturalization</li>
+        <li class="sub">Birth Abroad (CRBA)</li>
+        <li>Permanent Resident Card Renewals</li>
+        <li>DACA</li>
+        <li>FOIA</li>
+        <li>Inquiries USCIS &amp; NVC</li>
+        <li>Removal of Conditions</li>
+        <li>Case Reactivation, Inquiry, Updates &amp; Corrections</li>
+        <li>USCIS &amp; NVC Change of Address</li>
+        <li>Lost or Damaged Naturalization / Citizenship Certificate</li>
+      </ul>
+      <div class="card-price"><strong>Starting at $120</strong> &nbsp;· per service</div>
+    </div>
+
+    <!-- CARD 6: NOTARY -->
+    <div class="service-card reveal" data-category="notary">
+      <div class="card-icon" style="background:#f3e8ff;">📜</div>
+      <div class="card-category">III. Notary</div>
+      <div class="card-title">Notary Services</div>
+      <ul class="card-items">
+        <li>Power of Attorney</li>
+        <li>Guardianship</li>
+        <li>All General Notary</li>
+        <li>Remote Notary (RON)</li>
+        <li>Certificate Lost, Damaged &amp;/or Corrections</li>
+        <li class="sub">Birth, Death, Marriage Certificates</li>
+      </ul>
+      <div class="card-price"><strong>Starting at $25</strong> &nbsp;· per document</div>
+    </div>
+
+    <!-- CARD 7: MORTGAGE -->
+    <div class="service-card reveal" data-category="mortgage">
+      <div class="card-icon" style="background:#fff8e1;">🏡</div>
+      <div class="card-category">IV. Mortgage Loans</div>
+      <div class="card-title">Home Financing</div>
+      <ul class="card-items">
+        <li>FHA Loans</li>
+        <li>Conventional Loans</li>
+        <li>VA Loans</li>
+        <li>Refinancing</li>
+        <li>USDA Loans</li>
+        <li>Jumbo Loans</li>
+        <li>Reverse Mortgage</li>
+        <li>Home Equity Loans</li>
+        <li class="sub">Construction</li>
+        <li class="sub">Renovation</li>
+      </ul>
+      <div class="card-price"><strong>Free Consultation</strong> &nbsp;· mortgage</div>
+    </div>
+
+    <!-- CARD 8: OTHERS -->
+    <div class="service-card reveal" data-category="other">
+      <div class="card-icon" style="background:#e8ffee;">🗂️</div>
+      <div class="card-category">V. Others</div>
+      <div class="card-title">Additional Services</div>
+      <ul class="card-items">
+        <li>Immigration Photos</li>
+        <li>Translations (Spanish &amp; English)</li>
+        <li>Work Applications</li>
+        <li>LLC Formation</li>
+        <li>EIN</li>
+        <li>State License — New &amp; Renewals</li>
+        <li class="sub">TPT: Monthly, Quarterly, Seasonal &amp; Annual</li>
+        <li>U.S. Passport</li>
+        <li>Fax Services</li>
+        <li>ID.me</li>
+        <li>AHCCCS Applications</li>
+        <li>USPS Change of Address</li>
+        <li>USCIS &amp; IRS Online Payments</li>
+      </ul>
+      <div class="card-price"><strong>Starting at $15</strong> &nbsp;· per service</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="section-label reveal" style="justify-content:center">The Process</div>
+  <h2 class="reveal">How It Works</h2>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <h3>Free Consultation</h3>
+      <p>Call us or book an appointment. We assess your needs — always at no cost to you.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">2</div>
+      <h3>Personalized Quote</h3>
+      <p>We give you a clear, transparent price for the exact services you need. No surprises.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">3</div>
+      <h3>We Get to Work</h3>
+      <p>Our team handles everything with accuracy and care, keeping you informed along the way.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">4</div>
+      <h3>Done &amp; Delivered</h3>
+      <p>Receive your results quickly and confidently — backed by professionals who truly care.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-left reveal">
+      <span class="section-label">Contact Us</span>
+      <h2>Let's talk.<br/>Consultation<br/>is always free.</h2>
+      <p>Ready to get started or have questions? Reach out by phone, walk in, or fill out the form. We're here to make things easy for you.</p>
+      <div class="contact-info">
+        <div class="contact-info-item">
+          <div class="ci-icon">📞</div>
+          <div>
+            <strong>Phone</strong>
+            <span>(602) 000-0000</span>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon">📍</div>
+          <div>
+            <strong>Location</strong>
+            <span>Phoenix, Arizona — USA</span>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon">🕐</div>
+          <div>
+            <strong>Office Hours</strong>
+            <span>Mon – Sat: 9:00 AM – 6:00 PM</span>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon">💬</div>
+          <div>
+            <strong>Languages</strong>
+            <span>English &amp; Spanish</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal" id="contactForm">
+      <h3>Get Your Free Quote</h3>
+      <p class="form-sub">We'll get back to you within 24 hours.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" placeholder="Maria" required/>
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" placeholder="García" required/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="you@email.com" required/>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="(602) 000-0000"/>
+      </div>
+
+      <div class="form-group">
+        <label for="service">Service Needed</label>
+        <select id="service">
+          <option value="">— Select a service —</option>
+          <optgroup label="I. Income Taxes">
+            <option>Individual Return (Short Form)</option>
+            <option>Individual Return (Long Form)</option>
+            <option>Business Return</option>
+            <option>E-Filing / Rapid Refund</option>
+            <option>Amendment</option>
+            <option>ITIN (New / Renewal)</option>
+            <option>IRS Quarterly Payments</option>
+            <option>Installment Agreement</option>
+          </optgroup>
+          <optgroup label="II. Immigration">
+            <option>Family / Fiancé Petition</option>
+            <option>Adjustment of Status</option>
+            <option>Work &amp; Travel Permit</option>
+            <option>Tourist Visa</option>
+            <option>Naturalization / Citizenship</option>
+            <option>DACA</option>
+            <option>Permanent Resident Card Renewal</option>
+            <option>Other Immigration Service</option>
+          </optgroup>
+          <optgroup label="III. Notary">
+            <option>Power of Attorney</option>
+            <option>General Notary</option>
+            <option>Remote Notary (RON)</option>
+            <option>Certificate Correction / Replacement</option>
+          </optgroup>
+          <optgroup label="IV. Mortgage Loans">
+            <option>FHA / Conventional / VA Loan</option>
+            <option>Refinancing</option>
+            <option>Reverse Mortgage</option>
+            <option>Home Equity Loan</option>
+          </optgroup>
+          <optgroup label="V. Others">
+            <option>LLC / EIN Formation</option>
+            <option>State License</option>
+            <option>Translation</option>
+            <option>U.S. Passport</option>
+            <option>Other Service</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message (Optional)</label>
+        <textarea id="message" placeholder="Tell us a little more about your situation…"></textarea>
+      </div>
+
+      <p class="form-note">🔒 Your information is 100% confidential.</p>
+      <button class="form-submit" id="submitBtn" type="button">Send My Request →</button>
+
+      <div class="form-success" id="formSuccess">
+        <div class="check">✓</div>
+        <h4>Request received!</h4>
+        <p>We'll reach out within 24 hours to schedule your free consultation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Matilde's Income Tax LLC — All Rights Reserved &nbsp;|&nbsp;
+    <a href="#contact">Contact</a> &nbsp;|&nbsp;
+    <a href="#">Privacy Policy</a>
+  </p>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const burger = document.getElementById('burger');
+  const navMobile = document.getElementById('navMobile');
+  burger.addEventListener('click', () => {
+    navMobile.classList.toggle('open');
+  });
+  document.querySelectorAll('.nav-mobile a').forEach(a => {
+    a.addEventListener('click', () => navMobile.classList.remove('open'));
+  });
+
+  // Filter tabs
+  const tabs = document.querySelectorAll('.filter-tab');
+  const cards = document.querySelectorAll('.service-card');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const filter = tab.dataset.filter;
+      cards.forEach(card => {
+        const show = filter === 'all' || card.dataset.category === filter;
+        card.style.display = show ? 'block' : 'none';
+      });
+    });
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Form submit
+  document.getElementById('submitBtn').addEventListener('click', () => {
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const service = document.getElementById('service').value;
+    if (!fname || !email || !service) {
+      alert('Please fill in your name, email, and select a service.');
+      return;
+    }
+    document.querySelectorAll('#contactForm input, #contactForm select, #contactForm textarea, #contactForm button').forEach(el => {
+      el.style.display = 'none';
+    });
+    document.querySelector('#contactForm h3').style.display = 'none';
+    document.querySelector('#contactForm .form-sub').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  });
+</script>
+</body>
+</html>
